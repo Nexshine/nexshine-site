@@ -1,0 +1,153 @@
+.spatial-field {
+  position: absolute;
+  inset: 0;
+  perspective: 760px;
+  translate: var(--field-x, 0px) var(--field-y, 0px);
+  transition: translate 420ms ease-out;
+}
+
+.spatial-field > i { position: absolute; }
+.spatial-grid {
+  inset: 48% -16% -34%;
+  background: linear-gradient(#8f8bff 1px, transparent 1px),
+    linear-gradient(90deg, #8f8bff 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse, black, transparent 68%);
+  opacity: .055;
+  transform: rotateX(58deg);
+}
+.spatial-wire {
+  top: 22%;
+  left: 7%;
+  width: 92px;
+  aspect-ratio: 1;
+  border: 1px solid #8f8bff;
+  opacity: .12;
+  transform-style: preserve-3d;
+}
+.spatial-wire::before, .spatial-wire::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: inherit;
+  transform: rotateY(60deg);
+}
+.spatial-wire::after { transform: rotateX(60deg); }
+.spatial-sphere {
+  right: 8%;
+  bottom: 20%;
+  width: 140px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #8f8bff 0%, #5a56c2 38%, #13152b 75%);
+  opacity: .12;
+}
+
+.spatial-panel:not(.spatial-graph)::before,
+.spatial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgb(230 229 255 / .12), inset 0 -1px 0 rgb(90 86 194 / .2);
+}
+.spatial-hero > :first-child,
+.spatial-chat > :first-child {
+  background-image: linear-gradient(115deg, rgb(143 139 255 / .1), transparent 62%);
+}
+.spatial-hero > :last-child > div,
+.spatial-hero > :nth-child(2) .rounded-xl,
+.spatial-chat .rounded-xl,
+.spatial-architecture > div:not(:first-child) {
+  box-shadow: 0 5px 12px rgb(0 0 0 / .22), inset 0 1px 0 rgb(230 229 255 / .07);
+}
+.spatial-hero > :last-child > div:is(:nth-child(1), :nth-child(2), :nth-child(4)) {
+  translate: 0 -2px;
+  box-shadow: 0 7px 16px rgb(0 0 0 / .32), inset 0 1px 0 rgb(143 139 255 / .18);
+}
+.spatial-graph {
+  background: radial-gradient(closest-side, rgb(90 86 194 / .23), transparent 90%);
+}
+.spatial-graph > div:not(.node-active) {
+  filter: drop-shadow(0 7px 8px rgb(0 0 0 / .32));
+}
+.spatial-signal { fill: #8f8bff; opacity: 0; }
+.spatial-architecture { box-shadow: 0 16px 36px rgb(0 0 0 / .3), 0 5px 0 rgb(90 86 194 / .08); }
+.spatial-architecture > div:not(:first-child) {
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(90 86 194 / .08), transparent);
+}
+.spatial-mockup {
+  border-radius: 10px;
+  outline: 1px solid rgb(143 139 255 / .17);
+  box-shadow: 0 5px 0 rgb(90 86 194 / .12), 0 14px 25px rgb(0 0 0 / .27);
+  transform: perspective(800px) rotateX(4deg);
+  transition: transform 380ms ease, opacity 380ms ease;
+}
+.spatial-mockup > :nth-child(2) > div,
+.spatial-service > .rounded-xl,
+.spatial-stage .rounded-full {
+  box-shadow: 0 4px 9px rgb(0 0 0 / .27), inset 0 1px 0 rgb(230 229 255 / .14);
+}
+.spatial-stage { box-shadow: 0 9px 22px rgb(0 0 0 / .24); }
+.spatial-timeline > .h-px { box-shadow: 0 2px 5px rgb(90 86 194 / .4); }
+.spatial-timeline button > div { filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35)); }
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spatial-panel {
+    transform: perspective(1050px) rotateX(var(--rest-x, 0deg)) rotateY(var(--rest-y, 0deg));
+    transition: transform 360ms ease-out;
+  }
+  .spatial-hero { --rest-x: 2deg; --rest-y: -4deg; }
+  .spatial-chat { --rest-x: 1deg; --rest-y: -3deg; animation: spatial-float 9s ease-in-out infinite; }
+  .spatial-architecture { --rest-x: 2deg; --rest-y: -2deg; }
+  .spatial-panel[data-spatial-active] {
+    transform: perspective(1050px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+  .spatial-card.spatial-card {
+    transition: translate 320ms ease-out, rotate 320ms ease-out, box-shadow 320ms ease, border-color 320ms ease !important;
+  }
+  .spatial-card[data-spatial-active] {
+    translate: 0 -4px;
+    rotate: y var(--tilt-y);
+    box-shadow: 0 18px 36px rgb(0 0 0 / .36), inset 0 0 0 1px rgb(143 139 255 / .23);
+  }
+  .spatial-service { overflow: clip; }
+  .spatial-service::after,
+  .spatial-hero::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at center, rgb(143 139 255 / .14), transparent 67%);
+    translate: var(--light-x, 0px) var(--light-y, 0px);
+    opacity: 0;
+    transition: opacity 320ms ease, translate 320ms ease-out;
+  }
+  :is(.spatial-service, .spatial-hero)[data-spatial-active]::after { opacity: 1; }
+  .spatial-service > .rounded-xl { transition: transform 320ms ease-out; }
+  .spatial-service[data-spatial-active] > .rounded-xl { transform: perspective(350px) translateZ(16px); }
+  .spatial-project[data-spatial-active] .spatial-mockup {
+    transform: perspective(800px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.035);
+  }
+  .spatial-wire { animation: spatial-spin 38s linear infinite; }
+  .spatial-sphere, .spatial-graph .node-active { animation: spatial-float 8s ease-in-out infinite; }
+  .spatial-signal { animation: spatial-signal 3.8s var(--delay) linear infinite; }
+}
+
+@keyframes spatial-spin {
+  from { transform: rotateX(28deg) rotateY(0deg) rotateZ(18deg); }
+  to { transform: rotateX(28deg) rotateY(360deg) rotateZ(18deg); }
+}
+@keyframes spatial-float { 50% { translate: 0 -4px; } }
+@keyframes spatial-signal {
+  18%, 76% { opacity: .7; }
+  0%, 100% { opacity: 0; }
+  100% { transform: translate(var(--dx), var(--dy)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-field, .spatial-mockup { transition: none; }
+}

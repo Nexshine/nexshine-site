@@ -1,0 +1,10 @@
+{
+  "description": "This premium landing page showcases a web development and graphic design agency, instilling trust and confidence in potential clients through stunning visuals and clear service offerings.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
