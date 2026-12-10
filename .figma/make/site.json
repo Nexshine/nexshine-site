@@ -1,8 +1,13 @@
+
 {
-  "description": "This premium landing page showcases a web development and graphic design agency, instilling trust and confidence in potential clients through stunning visuals and clear service offerings.",
-"robots": {
-  "index": true
-},
+  "title": "NexShine | AI & Digital Product Studio",
+  "description": "NexShine builds custom websites, web applications, SaaS products and AI-powered digital solutions for businesses.",
+  "robots": {
+    "index": true
+  },
+  "openGraph": {
+    "image": "https://www.nexshine.info/og-image.webp"
+  },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
