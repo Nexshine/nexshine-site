@@ -254,8 +254,6 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const escape = (value: string) =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const title = config.title ?? 'Figma Make App'
-  const description = config.description ?? ''
-  const socialImage = config.openGraph?.image ?? ''
   const language = clean(config.language) || 'en'
   const googleAnalyticsId = clean(config.analytics?.googleAnalyticsId)
   const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''
@@ -296,54 +294,26 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         )
 
         const tags: HtmlTagDescriptor[] = []
-        if (description)
-          tags.push({
-            tag: 'meta',
-            attrs: { name: 'description', content: description },
-            injectTo: 'head',
-          })
-        if (config.robots?.index === false)
+
+        // Keep Figma's optional noindex functionality.
+        if (config.robots?.index === false) {
           tags.push({
             tag: 'meta',
             attrs: { name: 'robots', content: 'noindex, nofollow' },
             injectTo: 'head',
           })
-        if (config.icons?.icon)
+        }
+
+        // Keep optional favicon configuration.
+        if (config.icons?.icon) {
           tags.push({
             tag: 'link',
             attrs: { rel: 'icon', href: config.icons.icon },
             injectTo: 'head',
           })
-        if (title)
-          tags.push({
-            tag: 'meta',
-            attrs: { property: 'og:title', content: title },
-            injectTo: 'head',
-          })
-        if (description)
-          tags.push({
-            tag: 'meta',
-            attrs: { property: 'og:description', content: description },
-            injectTo: 'head',
-          })
-        if (socialImage)
-          tags.push(
-            {
-              tag: 'meta',
-              attrs: { property: 'og:image', content: socialImage },
-              injectTo: 'head',
-            },
-            {
-              tag: 'meta',
-              attrs: { name: 'twitter:card', content: 'summary_large_image' },
-              injectTo: 'head',
-            },
-            {
-              tag: 'meta',
-              attrs: { name: 'twitter:image', content: socialImage },
-              injectTo: 'head',
-            },
-          )
+        }
+
+        // Keep optional Google Analytics integration (once only).
         if (googleAnalyticsId) {
           tags.push(
             {
