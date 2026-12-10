@@ -1,5 +1,5 @@
 
-  # High-End Landing Page Design
+  # NEXSHINE
 
   This is a code bundle for High-End Landing Page Design. The original project is available at https://www.figma.com/design/hVuAfpt35FFpoBaa00G1zr/High-End-Landing-Page-Design.
 
@@ -8,4 +8,3 @@
   Run `npm i` to install the dependencies.
 
   Run `npm run dev` to start the development server.
-  
