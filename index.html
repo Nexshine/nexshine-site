@@ -2,49 +2,82 @@
 <html lang="en">
 
 <head>
-  <!-- Figma: head start -->
+  <!-- Basic Configuration -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>NexShine | Web Development & AI Solutions</title>
+  <title>NexShine | Web Development, AI & Digital Solutions</title>
 
   <meta name="description"
-    content="NexShine builds professional websites, AI-powered applications, SaaS products and digital solutions to help businesses grow." />
+    content="NexShine is an AI and digital product studio building custom websites, web applications, SaaS products, AI solutions and digital experiences for businesses." />
 
   <meta name="author" content="NexShine Studio" />
-
   <meta name="robots" content="index, follow" />
 
   <!-- Browser Theme -->
   <meta name="theme-color" content="#0F1020" />
   <meta name="color-scheme" content="dark" />
 
-  <!-- Canonical URL: Update after finalizing your domain -->
-  <link rel="canonical" href="https://nexshine.info/" />
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://www.nexshine.info/" />
 
   <!-- Open Graph SEO -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NexShine" />
-  <meta property="og:title" content="NexShine | Web Development & AI Solutions" />
+  <meta property="og:title" content="NexShine | Web Development, AI & Digital Solutions" />
   <meta property="og:description"
     content="We design and build intelligent digital products, professional websites and AI-powered business solutions." />
-  <meta property="og:url" content="https://nexshine.info/" />
-  <meta property="og:image" content="https://nexshine.info/og-image.jpg" />
+  <meta property="og:url" content="https://www.nexshine.info/" />
+  <meta property="og:image" content="https://nexshine.info/og-image.png" />
+  <meta property="og:image:width" content="1728" />
+  <meta property="og:image:height" content="972" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://nexshine.info/og-image.png" />
 
   <!-- Twitter / X Preview -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NexShine | Web Development & AI Solutions" />
+  <meta name="twitter:title" content="NexShine | Web Development, AI & Digital Solutions" />
   <meta name="twitter:description" content="Build smarter digital products with NexShine." />
-  <meta
-  name="twitter:image"
-  content="https://nexshine.info/og-image.jpg"
-/>
 
-  <!-- Favicon: Add the actual favicon path when ready -->
+
+  <!-- Favicon -->
+  <!-- Add when your favicon is ready -->
   <!-- <link rel="icon" type="image/png" href="/favicon.png" /> -->
 
-  <!-- Figma: head end -->
+  <!-- Structured Data: Organization & Website -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.nexshine.info/#organization",
+        "name": "NexShine",
+        "alternateName": "NexShine Studio",
+        "url": "https://www.nexshine.info/",
+        "description": "NexShine is an AI and digital product studio offering AI chatbots, AI-powered web applications, custom web development, SaaS products, mobile applications, UI/UX design and digital solutions."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.nexshine.info/#website",
+        "url": "https://www.nexshine.info/",
+        "name": "NexShine",
+        "publisher": {
+          "@id": "https://www.nexshine.info/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Global Styles -->
   <style>
     html,
     body {
@@ -57,39 +90,13 @@
     }
   </style>
 
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://nexshine.info/#organization",
-      "name": "NexShine",
-      "alternateName": "NexShine Studio",
-      "url": "https://nexshine.info/",
-      "description": "NexShine is an AI and digital product studio offering AI chatbots, AI-powered web applications, custom web development, SaaS products, mobile applications, UI/UX design and digital solutions."
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://nexshine.info/#website",
-      "url": "https://nexshine.info/",
-      "name": "NexShine",
-      "publisher": {
-        "@id": "https://nexshine.info/#organization"
-      }
-    }
-  ]
-}
-</script>
-
 </head>
 
 <body>
-  <!-- Figma: body start -->
   <div id="root"></div>
+
+  <!-- Vite Entry Point -->
   <script type="module" src="/src/main.tsx"></script>
-  <!-- Figma: body end -->
 </body>
 
 </html>
